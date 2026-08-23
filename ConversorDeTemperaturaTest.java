@@ -16,4 +16,20 @@ public class ConversorDeTemperaturaTest {
         double resultado = conversor.fahrenheitParaCelsius(32.0);
         assertEquals(0.0, resultado, 0.01);
     }
+
+    @Test
+    public void deveLancarExcecaoParaCelsiusAbaixoDoZeroAbsoluto() {
+        ConversorDeTemperatura conversor = new ConversorDeTemperatura();
+        assertThrows(IllegalArgumentException.class, () -> {
+            conversor.celsiusParaFahrenheit(-273.16);
+        });
+    }
+
+    @Test
+    public void deveLancarExcecaoParaFahrenheitAbaixoDoZeroAbsoluto() {
+        ConversorDeTemperatura conversor = new ConversorDeTemperatura();
+        assertThrows(IllegalArgumentException.class, () -> {
+            conversor.fahrenheitParaCelsius(-459.68);
+        });
+    }
 }

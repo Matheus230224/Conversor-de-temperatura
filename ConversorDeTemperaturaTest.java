@@ -9,4 +9,11 @@ public class ConversorDeTemperaturaTest {
         double resultado = conversor.celsiusParaFahrenheit(0.0);
         assertEquals(32.0, resultado, 0.01);
     }
+
+    @Test
+    public void deveConverterFahrenheitParaCelsiusCorretamente() {
+        ConversorDeTemperatura conversor = new ConversorDeTemperatura();
+        double resultado = conversor.fahrenheitParaCelsius(32.0);
+        assertEquals(0.0, resultado, 0.01);
+    }
 }
